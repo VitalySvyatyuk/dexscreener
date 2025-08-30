@@ -45,9 +45,8 @@ url = f'https://dexscreener.com/solana?' \
       f'maxLiq=200000&' \
       f'maxMarketCap=180000&' \
       f'maxAge=1'
+driver.get(url)
 while True:
-    time.sleep(5)
-    driver.get(url)
     rows = driver.find_elements(By.CLASS_NAME, value='ds-dex-table-row')
     for row in rows:
         quote_token_symbol = row.find_element(By.CLASS_NAME, value='ds-dex-table-row-quote-token-symbol').text
@@ -88,3 +87,4 @@ while True:
                         pluses_string += '-'
             log(f'{pluses_string} {token_data["age"]} {token_name}')
         print('---')
+    time.sleep(5)
